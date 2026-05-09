@@ -9,11 +9,40 @@ package ipplanmanger;
  * @author ALANE WILFRID
  */
 public class AdresseIP {
-  String valeur;
+
+    private String valeur;
+
     public AdresseIP(String valeur) {
-        this.valeur = valeur;
+        setValeur(valeur);
     }
+
+    public String getValeur() {
+        return valeur;
+    }
+
+    public void setValeur(String valeur) {
+        if (valeur == null || valeur.isEmpty()) {
+            System.out.println("Erreur: adresse IP invalide.");
+            this.valeur = "0.0.0.0";
+        } else {
+            this.valeur = valeur;
+        }
+    }
+
+    /**
+     * Vérifie si l'adresse est une adresse locale (commence par 192.)
+     * @return true si locale, false sinon
+     */
+    public boolean estAdresseLocale() {
+        if (this.valeur != null && this.valeur.startsWith("192.")) {
+            return true; 
+        }
+        return false; 
+    }
+
     public void afficher() {
         System.out.println("Adresse IP : " + valeur);
-    }   
+    }
 }
+
+
